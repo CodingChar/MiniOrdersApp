@@ -19,6 +19,7 @@ MiniOrdersApp/
 └── frontend/       # Proyecto Vue 3 + TypeScript
     ├── src/
     ├── public/
+    |-- models/
     ├── package.json
     └── vite.config.ts
 ```
