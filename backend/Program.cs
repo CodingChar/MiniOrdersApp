@@ -18,10 +18,21 @@ public class Program
         //Singleton
 
         builder.Services.AddSingleton<OrderService>();
+
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowAll", policy =>
+            {
+                policy.AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+            });
+        });
+
         
 
         var app = builder.Build();
-
+        app.UseCors("AllowAll"); //Not recommended during production
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
