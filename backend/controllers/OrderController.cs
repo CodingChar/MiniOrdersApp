@@ -71,6 +71,7 @@ namespace backend.controllers
         public ActionResult<Order> DeleteOrder([FromRoute] Guid id)
         {
             bool taskResult = _orderService.DeleteOrder(id);
+            Console.WriteLine($"\n\nOrder to Delete: {taskResult} n\n");
             if (!taskResult)
             {
                 return BadRequest("Couldn't delete the order with the specified ID");

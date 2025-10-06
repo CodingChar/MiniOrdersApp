@@ -82,6 +82,28 @@ const createOrder = async () => {
   ordersList.value?.push(newOrder);
 };
 
+const deleteOrder = async (orderId: string) => {
+  if (!confirm('¿Estás seguro de que quieres eliminar esta orden?')) {
+    return;
+  }
+
+
+  try {
+    const response = await fetch(`http://localhost:5001/api/orders/delete/${orderId}`, {
+      method: 'DELETE'
+    });
+
+    if (!response.ok) {
+      throw new Error(`Error ${response.status}`);
+    }
+
+    ordersList.value = ordersList.value.filter(order => order.id !== orderId);
+    
+  } catch (error) {
+    console.error("Couldn't delete the order:", error);
+    alert("Couldn't delete the order");
+  }
+};
 onMounted(async () => {
   await fetchOrders();
 });
@@ -116,9 +138,14 @@ onMounted(async () => {
   </div>
 
   <div v-else>
+    <div>
+        <span>Orders Listed: {{ ordersList.length }}</span>
+    </div>
     <div v-if="ordersList.length > 0">
       <ul v-for="order in ordersList">
-        <li :key="order.id">{{ order.client  }} - ${{ order.total }} - {{ order.date }}</li>
+        <li :key="order.id">{{ order.client  }} - ${{ order.total }} - {{ order.date }}
+            <button @click="deleteOrder(order.id)">Delete</button>
+        </li>
       </ul>
     </div>
     <div v-else>
