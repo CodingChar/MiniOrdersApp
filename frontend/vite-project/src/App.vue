@@ -1,10 +1,10 @@
 <script setup lang="ts">
 
-import OrderManager from './components/OrderManager.vue';
+//import OrderManager from './components/OrderManager.vue';
 </script>
 
 <template>
-  <OrderManager/>
+    <router-view />
 </template>
 
 <style scoped>

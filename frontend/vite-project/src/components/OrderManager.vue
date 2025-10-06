@@ -4,6 +4,9 @@ import type { Order } from "../models/Order";
 import type { OrderRequest } from "../models/OrderRequest";
 import Swal from "sweetalert2";
 
+import { useRouter } from "vue-router"; // ✅ Agregar esto
+
+const router = useRouter(); // ✅ Inicializar el router
 
 const ordersList = ref<Order[]>([]);
 const formData = reactive<OrderRequest>({
@@ -83,7 +86,7 @@ const createOrder = async () => {
 };
 
 const deleteOrder = async (orderId: string) => {
-  if (!confirm('¿Estás seguro de que quieres eliminar esta orden?')) {
+  if (!confirm('Do you want to delete this order?')) {
     return;
   }
 
@@ -103,6 +106,9 @@ const deleteOrder = async (orderId: string) => {
     console.error("Couldn't delete the order:", error);
     alert("Couldn't delete the order");
   }
+};
+const viewOrderDetails = (orderId: string) => {
+  router.push(`/order/${orderId}`);
 };
 onMounted(async () => {
   await fetchOrders();
@@ -145,6 +151,7 @@ onMounted(async () => {
       <ul v-for="order in ordersList">
         <li :key="order.id">{{ order.client  }} - ${{ order.total }} - {{ order.date }}
             <button @click="deleteOrder(order.id)">Delete</button>
+            <button @click="viewOrderDetails(order.id)">View</button>
         </li>
       </ul>
     </div>
