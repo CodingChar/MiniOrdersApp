@@ -1,4 +1,4 @@
-export default interface OrderRequest {
+export  interface OrderRequest {
     client: string,
     total: number
     /*
